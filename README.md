@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Smile on the Square: website
 
-## Getting Started
+Multi-page website for Smile on the Square, 19a Kirkgate, Shipley. Built with Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS v4, Framer Motion and Lucide icons.
 
-First, run the development server:
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev          # http://localhost:3000
+pnpm build && pnpm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Copy `.env.example` to `.env.local` and fill it in (see "Appointment enquiries" below).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where the content lives
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All business content is in `lib/`, separate from the layout code. Each value was taken from the practice's existing website in December 2026.
 
-## Learn More
+| File | Contents |
+| --- | --- |
+| `lib/site.ts` | Address, phone numbers, email, opening hours, Google rating, navigation |
+| `lib/treatments.ts` | Treatment categories, descriptions and "from" prices |
+| `lib/fees.ts` | The full fee guide, exactly as published |
+| `lib/team.ts` | Team members, roles, GDC numbers, qualifications and biographies |
+| `lib/content.ts` | Smile gallery cases, Google reviews and FAQs |
 
-To learn more about Next.js, take a look at the following resources:
+The Google rating (5.0 from 56 reviews) is typed into `lib/site.ts` by hand and does not update itself. Check it against Google from time to time.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Pages
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`/`, `/about-us`, `/treatments`, `/treatments/{general-dentistry,dentures,cosmetic-dentistry,dental-implants}`, `/our-team`, `/our-team/[slug]`, `/our-fees`, `/smile-gallery`, `/contact-us`, `/privacy-policy`. The build also generates `sitemap.xml`, `robots.txt`, an Open Graph image and Dentist structured data (JSON-LD).
 
-## Deploy on Vercel
+## Appointment enquiries
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The practice does not use an online booking system, so "Book an Appointment" opens an enquiry form (`/contact-us#book`). The form never claims an appointment is confirmed.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **With** `RESEND_API_KEY`, `ENQUIRY_TO_EMAIL` and `ENQUIRY_FROM_EMAIL` set, enquiries are emailed to the practice (`app/actions.ts`).
+- **Without** them, nothing is sent. The patient sees that clearly and is offered a pre-filled email and the phone number instead.
+
+## Images
+
+Photos in `public/images` come from the practice's current website: team portraits, treatment illustrations and before/after cases. Each before/after case was published as one stacked image; it was split into separate `-before` and `-after` files in `public/images/cases` for the comparison slider.
